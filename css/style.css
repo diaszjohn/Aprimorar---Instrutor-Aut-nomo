@@ -1,0 +1,314 @@
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-latin-800-italic.woff2") format("woff2"); font-weight: 800; font-style: italic; font-display: swap; }
+
+/* Cores tiradas do logo */
+:root {
+  --asfalto: #17181a;
+  --placa: #ffc20e;
+  --branco: #ffffff;
+  --concreto: #eef0f2;
+  --cinza: #4a4f55;
+  --verde: #0f7a37;
+  --vermelho: #c62828;
+  --titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --texto: "Barlow", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; font: 400 1.0625rem/1.55 var(--texto); color: var(--asfalto); background: var(--branco); }
+img { max-width: 100%; height: auto; }
+.container { width: min(100% - 2rem, 1120px); margin-inline: auto; }
+.estreito { max-width: 760px; }
+
+h1, h2, h3, .marca { font-family: var(--titulo); line-height: 1; margin: 0 0 1rem; }
+h1, .marca { font-style: italic; font-weight: 800; text-transform: uppercase; }
+h1 { font-size: clamp(2.75rem, 7vw, 5rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; }
+h3 { font-size: 1.9rem; }
+h3 span { display: block; font: 500 1rem var(--texto); color: var(--cinza); margin-top: .25rem; }
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid #1a73e8; outline-offset: 3px; }
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--branco); padding: .5rem 1rem; }
+
+/* Topo */
+.topo { position: sticky; top: 0; z-index: 10; background: var(--asfalto); color: var(--branco); }
+.topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.marca { font-size: 1.75rem; color: var(--placa); text-decoration: none; margin: 0; }
+nav { display: flex; align-items: center; gap: 1.5rem; }
+nav a { text-decoration: none; font-weight: 600; }
+nav a:not(.botao) { display: none; }
+nav a:not(.botao):hover { color: var(--placa); }
+
+/* Botões */
+.botao { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: .6rem 1.4rem;
+  border: 2px solid transparent; border-radius: 8px; font: 600 1.0625rem var(--texto); text-decoration: none; cursor: pointer; }
+.botao-amarelo { background: var(--placa); color: var(--asfalto); }
+.botao-escuro { background: var(--asfalto); color: var(--branco); }
+.botao-escuro:hover { background: #34373c; }
+.botao-linha { border-color: var(--asfalto); }
+.botao-linha:hover { background: var(--concreto); }
+.botao-verde { background: var(--verde); color: var(--branco); width: 100%; }
+.botao-verde:hover { background: #0b602b; }
+
+/* Categorias */
+.secao { padding: 4rem 0; }
+.categorias { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 3rem; }
+.categorias li { display: flex; flex-direction: column; border-top: 6px solid var(--placa); padding-top: 1.25rem; }
+.categorias img { width: 100%; height: 180px; object-fit: contain; margin-bottom: 1.25rem; }
+.categorias p { margin: 0 0 1rem; }
+.preco { font-weight: 600; margin-top: auto !important; }
+
+/* Agendamento */
+.asfalto { background: var(--asfalto); color: var(--branco); }
+.agenda-grade { display: grid; gap: 2rem; align-items: start; }
+.agenda-grade > div p { max-width: 42ch; }
+
+.semaforo { display: inline-flex; gap: .75rem; padding: .75rem 1rem; margin-top: 1rem; border-radius: 999px; background: #000; }
+.semaforo i { width: 34px; height: 34px; border-radius: 50%; background: #35373b; transition: background .2s; }
+.semaforo[data-nivel="1"] i:nth-child(1) { background: #ff3b30; }
+.semaforo[data-nivel="2"] i:nth-child(2) { background: var(--placa); }
+.semaforo[data-nivel="3"] i:nth-child(3) { background: #2ecc5b; }
+
+form { background: var(--branco); color: var(--asfalto); border-radius: 14px; padding: 1.25rem; display: grid; gap: 1rem; }
+fieldset { border: 0; margin: 0; padding: 0; }
+legend, .campo { font-weight: 600; }
+legend { margin-bottom: .4rem; }
+.opcoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.opcoes label { position: relative; }
+.opcoes input { position: absolute; opacity: 0; }
+.opcoes span { display: block; padding: .7rem 1rem; border: 2px solid #8b9096; border-radius: 8px; cursor: pointer; }
+.opcoes input:checked + span { background: var(--placa); border-color: var(--asfalto); font-weight: 600; }
+.opcoes input:focus-visible + span { outline: 3px solid #1a73e8; outline-offset: 2px; }
+.campo { display: grid; gap: .3rem; align-content: end; }
+input[type="text"], input[type="date"], select, textarea {
+  width: 100%; min-width: 0; min-height: 48px; padding: .6rem .75rem; font: 400 1rem var(--texto);
+  color: inherit; background: var(--branco); border: 2px solid #8b9096; border-radius: 8px; }
+.dupla { display: grid; gap: 1rem; }
+.erro { margin: 0; color: var(--vermelho); font-weight: 600; }
+.erro:empty { display: none; }
+
+/* Dúvidas */
+details { border-bottom: 1px solid #c9cdd2; }
+summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; padding: 1.1rem 0; }
+details p { margin: 0 0 1.1rem; max-width: 65ch; }
+
+/* Rodapé */
+.rodape { padding: 2.5rem 0; border-top: 6px solid var(--placa); }
+.rodape-grade { display: grid; gap: 1rem; }
+
+@media (min-width: 560px) {
+  .dupla { grid-template-columns: 2fr 1fr; }
+}
+@media (min-width: 820px) {
+  nav a:not(.botao) { display: inline; }
+  .abertura-grade { grid-template-columns: 1fr 1.05fr; }
+  .categorias { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .agenda-grade { grid-template-columns: 1fr 1.15fr; gap: 4rem; }
+  form { padding: 2rem; }
+  .rodape-grade { grid-template-columns: 1fr auto; align-items: end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .semaforo i { transition: none; }
+}
+
+/* ===== Vinheta de abertura ===== */
+.vinheta { display: none; }
+.js .vinheta { display: grid; place-items: center; position: fixed; inset: 0; z-index: 50; background: #fff; animation: sair .5s ease 1.1s forwards; }
+.vinheta img { width: min(70vw, 420px); animation: entrar .7s cubic-bezier(.2,.8,.2,1) both; }
+.js.visto .vinheta { display: none; }
+@keyframes entrar { from { opacity: 0; transform: scale(.85); } }
+@keyframes sair { to { transform: translateY(-100%); visibility: hidden; } }
+
+/* ===== Topo da página ===== */
+.hero { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 100%, #3a3d43, var(--asfalto) 70%); }
+.hero-palco { width: min(100% - 2rem, 1320px); margin-inline: auto; display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "texto texto" "moto carro"; align-items: end; gap: 1rem; padding: 3rem 0 1.5rem; text-align: center; }
+.hero-texto { grid-area: texto; }
+.hero-texto p { margin: 0 auto 1rem; max-width: 36ch; }
+.hero h1 { font-size: clamp(3.2rem, 8vw, 6.5rem); line-height: .92; }
+.hero h1 em { display: block; font-style: inherit; color: var(--placa); }
+.hero .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.5rem; }
+.hero .botao-linha { border-color: #fff; }
+.hero .botao-linha:hover { background: #ffffff1f; }
+.hero-moto { grid-area: moto; }
+.hero-carro { grid-area: carro; }
+.js .hero-moto { animation: chega-e 1s cubic-bezier(.2,.8,.2,1) var(--atraso, 1.3s) both; }
+.js .hero-carro { animation: chega-d 1s cubic-bezier(.2,.8,.2,1) var(--atraso, 1.3s) both; }
+.js.visto { --atraso: 0s; }
+@keyframes chega-e { from { opacity: 0; transform: translateX(-60%); } }
+@keyframes chega-d { from { opacity: 0; transform: translateX(60%); } }
+
+.letreiro { overflow: hidden; background: var(--placa); white-space: nowrap; padding: .6rem 0; }
+.letreiro div { display: inline-flex; animation: correr 40s linear infinite; }
+.letreiro span { font: italic 800 1.6rem var(--titulo); text-transform: uppercase; padding-right: 3rem; }
+@keyframes correr { to { transform: translateX(-50%); } }
+
+/* ===== Cards de categoria ===== */
+.categorias { gap: 4.5rem 1.5rem; margin-top: 5rem; }
+.categorias li { position: relative; overflow: visible; border: 0; border-radius: 18px; padding: 0 1.25rem 1.25rem; background: var(--asfalto); color: #fff; }
+.categorias li[data-letra="B"] { background: var(--placa); color: var(--asfalto); }
+.categorias li::after { content: attr(data-letra); position: absolute; right: 1rem; top: 7.5rem; font: italic 800 6rem/1 var(--titulo); opacity: .14; }
+.categorias img { height: 190px; margin: -3rem 0 1rem; filter: drop-shadow(0 14px 10px #0006); transition: transform .3s; }
+.categorias li:hover img { transform: scale(1.07); }
+.categorias h3 span { color: inherit; }
+.categorias li:not([data-letra="B"]) .botao { background: var(--placa); color: var(--asfalto); }
+
+/* Percurso: estrada vista de cima */
+.percurso { background: #dcd9d0; padding: 4rem 0; }
+.via { position: relative; --pista: 76px; }
+.via::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: var(--pista); background: repeating-linear-gradient(var(--placa) 0 28px, transparent 28px 52px) 50% 0 / 5px 100% no-repeat var(--asfalto); border-inline: 4px solid #fff; border-radius: 12px; }
+.motorista { position: absolute; top: 0; bottom: 0; left: 0; width: var(--pista); z-index: 1; }
+.motorista svg { position: sticky; top: 45vh; display: block; width: 44px; margin: 0 auto; transform: rotate(180deg); }
+.motorista text { transform: rotate(180deg); transform-origin: 30px 66px; }
+.via ol { list-style: none; margin: 0; padding: 1rem 0 8rem calc(var(--pista) + 1.25rem); }
+.via li { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 7rem; transition: opacity .3s; }
+.via li > div { background: #fff; padding: 1.25rem; border-radius: 14px; } .via li p { margin: 0; }
+.placa-num { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 8px; transform: rotate(45deg); background: var(--placa); border: 3px solid var(--asfalto); border-radius: 8px; font-size: 1.4rem; }
+.placa-num b { transform: rotate(-45deg); }
+
+
+@media (min-width: 820px) {
+  .via { --pista: 120px; } .via::before, .motorista { left: calc(50% - var(--pista)/2); }
+  .motorista svg { width: 62px; }
+  .via ol { padding-left: 0; }
+  .via li { width: calc(50% - var(--pista)/2 - 1.5rem); flex-direction: row-reverse; align-items: center; }
+  .via li > div { flex: 1; }
+  .via li:nth-child(even) { margin-left: auto; flex-direction: row; }
+}
+@media (prefers-reduced-motion: reduce) { .motorista { display: none; } }
+
+/* ===== Manifesto ===== */
+.manifesto p { margin: 0 auto; max-width: 22ch; text-align: center; font: italic 800 clamp(2.2rem, 5.5vw, 4.2rem)/1.05 var(--titulo); text-transform: uppercase; }
+.manifesto span { transition: color .25s; }
+.manifesto span.apagado { color: #d5d8dc; }
+
+/* ===== Fotos de aprovados ===== */
+.fotos { display: flex; gap: 1rem; overflow-x: auto; padding: 1.5rem 1rem; scroll-snap-type: x mandatory; }
+.fotos img { flex: none; width: 240px; height: 300px; object-fit: cover; border-radius: 14px; scroll-snap-align: center; }
+
+/* ===== Dúvidas, mapa e rodapé ===== */
+.duvidas-grade { display: grid; gap: 2rem; }
+.duvidas-grade img { width: 260px; }
+.rodape { background: var(--placa); padding: 3rem 0 2rem; text-align: center; overflow: hidden; }
+.gigante { margin: 1.5rem 0; font: italic 800 clamp(3.8rem, 21vw, 17rem)/.85 var(--titulo); text-transform: uppercase; }
+@media (min-width: 820px) {
+  .hero-palco { grid-template-columns: 1fr 2fr 1fr; grid-template-areas: "moto texto carro"; align-items: center; min-height: calc(100vh - 9rem); padding: 3rem 0; }
+  .duvidas-grade { grid-template-columns: 1fr 1.6fr; gap: 4rem; }
+  .rodape-grade { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .vinheta { display: none; }
+  .js .hero-moto, .js .hero-carro, .letreiro div { animation: none; }
+}
+
+/* Contorno claro para os veículos não sumirem no fundo escuro */
+.hero-moto, .hero-carro, .categorias li:not([data-letra="B"]) img { filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 14px #ffffff59); }
+
+/* ===== Placa verde de entrada da cidade ===== */
+.onde { background: linear-gradient(#cfe8f5, #f4fafd); padding-bottom: 0; }
+.placa-cidade { display: grid; gap: 1.5rem; align-items: center; background: #14603a; color: #fff; border: 4px solid #fff; outline: 8px solid #14603a; border-radius: 20px; padding: 1.5rem; max-width: 900px; margin: 8px auto 0; text-align: center; box-shadow: 0 24px 40px #0003; }
+.placa-texto h2 { font-size: 1.6rem; margin-bottom: .5rem; }
+.placa-texto p { margin: 0 0 .5rem; }
+.placa-texto .cidade { font: italic 800 clamp(4rem, 13vw, 7rem)/.95 var(--titulo); text-transform: uppercase; margin: 0; }
+.placa-texto .uf { font: 700 1.8rem var(--titulo); }
+.placa-texto .botao { margin-top: .75rem; }
+.mapa-pi { width: 100%; max-height: 460px; }
+.pulso { transform-box: fill-box; transform-origin: center; animation: pulsar 1.8s ease-out infinite; }
+@keyframes pulsar { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+.postes { display: flex; justify-content: center; gap: min(48vw, 520px); }
+.postes i { width: 18px; height: 90px; margin-top: 8px; background: linear-gradient(90deg, #7d848b, #c3c8cc, #7d848b); }
+@media (min-width: 820px) { .placa-cidade { grid-template-columns: 1fr 1fr; padding: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { .pulso { animation: none; } }
+
+/* =========================================
+   CELULAR: mais compacto, sem mudar o computador
+   ========================================= */
+.arraste { display: none; }
+.marca { display: inline-flex; align-items: center; min-height: 44px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 819px) {
+  nav a:not(.botao) { display: none; }
+  .secao { padding: 2.75rem 0; }
+
+  /* Categorias: arrasta para o lado */
+  .arraste { display: block; margin: -.25rem 0 0; color: var(--cinza); font-size: .95rem; }
+  .categorias { display: flex; gap: .875rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -1rem; padding: 3.25rem 1rem .75rem; scroll-padding-inline: 1rem; }
+  .categorias li { flex: 0 0 min(82%, 340px); scroll-snap-align: start; }
+  .categorias img { height: 150px; margin-top: -2.5rem; }
+  .categorias li::after { top: 6rem; }
+  .categorias li:hover img { transform: none; }
+
+  /* Percurso: pista estreita e etapas juntas */
+  .percurso { padding: 2.75rem 0; }
+  .via { --pista: 48px; }
+  .via::before { border-inline-width: 3px; }
+  .motorista svg { width: 30px; top: 50vh; }
+  .via ol { padding: .5rem 0 1rem calc(var(--pista) + 1.4rem); }
+  .via li { position: relative; margin-bottom: 1.75rem; gap: 0; }
+  .via li > div { padding: 1rem 1rem 1rem 1.6rem; }
+  .placa-num { position: absolute; left: -23px; top: .9rem; width: 36px; height: 36px; margin: 0; font-size: 1.05rem; }
+
+  .manifesto p { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+
+  /* Agendamento */
+  .agenda-grade { gap: 1.25rem; }
+  .semaforo { margin-top: 0; padding: .5rem .75rem; }
+  .semaforo i { width: 24px; height: 24px; }
+  form { padding: 1rem; }
+  .opcoes { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .opcoes span { display: grid; place-items: center; height: 100%; min-height: 48px; padding: .4rem; text-align: center; line-height: 1.25; }
+
+  .duvidas-grade { gap: .5rem; }
+  .duvidas-grade img, .duvidas-grade > div:first-child .botao { display: none; }
+
+  /* Placa e mapa */
+  .onde { padding-top: 2.75rem; }
+  .placa-cidade { gap: .75rem; padding: 1.25rem 1rem; }
+  .mapa-pi { height: 300px; }
+  .postes i { height: 48px; }
+
+  .rodape { padding: 2rem 0 1.5rem; }
+  .rodape a:not(.botao) { display: inline-block; padding: .6rem .25rem; }
+}
+
+/* Celular deitado */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-palco { min-height: 0; padding: 1.25rem 0; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-texto p { margin-bottom: .5rem; }
+  .hero .acoes { margin-top: .5rem; }
+  .motorista svg { width: 34px; }
+}
+
+/* ===== Instrutor, galeria e depoimentos ===== */
+.instrutor { background: var(--placa); }
+.instrutor-grade { display: grid; gap: 1.5rem; align-items: center; }
+.retrato { display: grid; place-items: center; align-content: end; aspect-ratio: 1; width: min(100%, 320px); margin-inline: auto; background: var(--asfalto); color: #fff; border-radius: 24px; overflow: hidden; position: relative; }
+.retrato svg { width: 85%; fill: #3a3d43; display: block; }
+.retrato span { position: absolute; bottom: 1rem; font-weight: 600; }
+.nome { font: italic 800 2.2rem/1 var(--titulo); text-transform: uppercase; margin: 0 0 .5rem; }
+.instrutor dl { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 0; }
+.instrutor dl div { background: #fff; border-radius: 10px; padding: .6rem 1rem; }
+.instrutor dt { font-size: .9rem; color: var(--cinza); } .instrutor dd { margin: 0; font-weight: 600; font-size: 1.1rem; }
+.galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.5rem; }
+.galeria figure { margin: 0; }
+.aulas img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; }
+.aulas figcaption { margin-top: .5rem; font-weight: 600; } .aulas small { display: block; font-weight: 400; color: var(--cinza); }
+.depoimentos { background: var(--concreto); }
+.depoimentos figure { background: #fff; border-radius: 16px; padding: 1.25rem; display: flex; flex-direction: column; }
+.depoimentos blockquote { margin: .75rem 0 1rem; font-size: 1.1rem; }
+.depoimentos figcaption { margin-top: auto; font-weight: 600; }
+.etiqueta { align-self: start; background: var(--placa); border-radius: 999px; padding: .15rem .75rem; font-weight: 600; font-size: .85rem; }
+@media (min-width: 820px) { .instrutor-grade { grid-template-columns: 1fr 1.6fr; gap: 4rem; } }
+@media (max-width: 819px) {
+  .galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1rem; padding: 0 1rem .75rem; scroll-padding-inline: 1rem; gap: .875rem; }
+  .galeria figure { flex: 0 0 min(82%, 340px); scroll-snap-align: start; }
+  .retrato { width: 200px; }
+}
